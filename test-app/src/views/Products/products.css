@@ -1,0 +1,92 @@
+.list-filter{
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    margin-top: 20%;
+}
+.list-filter ul{
+    display: flex;
+    flex-direction: column;
+    list-style-type: none;
+    align-items: start;
+    gap: 40px;
+    
+}
+.list-filter ul li {
+    display: inline-block; 
+    transition: transform 0.3s, color 0.3s;
+}
+
+.list-filter ul li:hover {
+    color: rgb(84, 136, 191);
+    transform: scale(1.2);
+    cursor: pointer;
+}
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  width: 50%;
+  margin-bottom: 2%;
+}
+
+.search-container input {
+  flex: 1; /* input qalan genişliyi tutur */
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.search-container input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.search-container button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.search-container button:hover {
+  background-color: #0056b3;
+}
+.sort-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: sans-serif;
+}
+
+.sort-container span {
+  font-weight: bold;
+}
+
+.sort-container button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.sort-container button:hover {
+  background-color: #e2e6ea;
+}
+
+.sort-container button.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
