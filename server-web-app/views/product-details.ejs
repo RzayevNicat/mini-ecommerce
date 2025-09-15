@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
+    <title>Document</title>
+</head>
+
+<body class="bg-dark text-white">
+    <%- include('partials/nav') %>
+    <div class="container mt-5">
+        <div class="card d-flex flex-column" style="width: 18rem;">
+            <img src="/images/<%= imgUrl %>" class="img-fluid" alt="...">
+            <div class="card-body justify-content-center align-items-center text-center">
+                <h5 class="card-title">Name: <%= name %>
+                </h5>
+                <p class="card-text">Price: <%= price %>$</p>
+                <button type="button" class="btn btn-primary" onclick="javascript:history.back()">Go back!</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
