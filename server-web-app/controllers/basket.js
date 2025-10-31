@@ -42,6 +42,8 @@ const addBasket = (async (req, res) => {
 
     // Əgər artıq həmin məhsul istifadəçinin səbətində varsa → quantity artır
     const existing = await Basket.findOne({ where: { userId, productId } });
+    console.log(existing?.quantity);
+    
     const product = await Products.findByPk(productId)
     if (existing?.quantity >= product.stock) {
        return res.status(500).json({ error: 'no stok' });

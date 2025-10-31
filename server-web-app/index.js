@@ -1,8 +1,10 @@
 const express = require('express');
 const cors = require("cors");
 const routes = require('./routes/index');
+const path = require("path");
 const bodyParser = require("body-parser");
 const app = express();
+
 app.use(express.static("public"))
 app.use(express.static("node_modules"))
 
@@ -26,6 +28,8 @@ app.use(cors());
 // });
 
 app.use(bodyParser.json());
+app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.get('/',(req,res)=>{
     res.send('<h1>Home</h1>')
 })
