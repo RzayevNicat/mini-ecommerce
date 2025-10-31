@@ -1,11 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Spin, Button } from "antd";
 import { decreaseBasket, deleteBasket, getBasketForUser, useAddToBasket } from "../../services/basket";
+import { Alerts } from "../../components/templates/Alert/alert";
 
 const Basket = () => {
-    const userId = '1';
+    const userId = '22';
     const queryClient = useQueryClient();
-    const { mutate } = useAddToBasket();
+    const { mutate,error } = useAddToBasket();
     const { data, isLoading } = useQuery({
         queryKey: ["basket", userId],
         queryFn: () => getBasketForUser(userId),
@@ -78,6 +79,8 @@ const Basket = () => {
             ) : (
                 <p>Empty</p>
             )}
+                  <Alerts error={error} typeMessage={"error"} />
+            
         </div>
     );
 };

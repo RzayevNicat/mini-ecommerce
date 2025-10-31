@@ -3,14 +3,16 @@ import { useNavigate } from "react-router-dom";
 import { paths } from "../../core/paths";
 import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "../../services/get-products";
-import {  useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Container } from "../../components/templates/Container";
 import './products.css'
+import { Alerts } from "../../components/templates/Alert/alert";
+import { useAddToBasket } from "../../services/basket";
 const { Meta } = Card;
 function Products() {
   const navigate = useNavigate();
-  const [search,setSearch] = useState('')
-  const [searchDebounce,setSearchDebounce] = useState('')
+  const [search, setSearch] = useState('')
+  const [searchDebounce, setSearchDebounce] = useState('')
   const [state, setState] = useState({
     page: 1,
     brand: '',
@@ -32,24 +34,25 @@ function Products() {
     setState({ ...state, sort: newSort });
 
   };
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["products", state,searchDebounce],
-    queryFn: () => getProducts(state,searchDebounce),
+  const { data, isLoading } = useQuery({
+    queryKey: ["products", state, searchDebounce],
+    queryFn: () => getProducts(state, searchDebounce),
     placeholderData: (prev) => prev,
   });
-
-useEffect(() => {
-  const timeoutId = setTimeout(() => {
-    setSearchDebounce(search);
-  }, 1000);
-  return () => clearTimeout(timeoutId);
-}, [search]);
+    const { mutate, isPending,error } = useAddToBasket();
+    const handleAdd = (product_id: number) => {
+      mutate({ userId: 1, productId: product_id, quantity: 1 }); // user_id-ni login olanda backend-dən alarsan
+    }
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setSearchDebounce(search);
+    }, 1000);
+    return () => clearTimeout(timeoutId);
+  }, [search]);
 
   if (isLoading) return <Spin />;
-  if (error instanceof Error) return <p>Error: {error.message}</p>;
 
-  // console.log(data);
-  
+
   return (
     <div style={{ textAlign: 'center', display: 'flex', justifyContent: 'space-evenly' }}>
       <div className="list-filter">
@@ -100,13 +103,16 @@ useEffect(() => {
             {
               data?.data.map((element) => (
                 <Card
-                  hoverable
+                  
                   style={{ width: 200, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'start' }}
                   key={element.id}
-                  cover={<img alt="example" src={`${element.imgUrl}`} />}
-                  onClick={() => navigate(`${paths.products}/${element.id}`)}
+                  cover={<img alt="example" src={`${element.imgUrl}`} onClick={() => navigate(`${paths.products}/${element.id}`)} style={{cursor:"pointer"}}/>}
+                  
                 >
                   <Meta title={`${element.name}`} description={`${element.price}$`} />
+                <Button type="primary"  style={{ marginTop: 10 }} size="small" block onClick={() => handleAdd(element!.id)} disabled={element?.stock===0}>
+                   {element?.stock !== 0 ?'Add to Cart': 'No stock'}
+                </Button>
                 </Card>
               ))
             }
@@ -117,6 +123,7 @@ useEffect(() => {
           }
         </div>
       </Container>
+      <Alerts error={error} typeMessage={"error"} />
 
     </div>
 

@@ -3,5 +3,7 @@ export const paths = {
     products:'/products',
     product_details:'/products/:id',
     user:'/users',
-    basket:'/basket'
+    basket:'/basket',
+    not_found:'/404',
+    user_profile:'/user-profile'
 }

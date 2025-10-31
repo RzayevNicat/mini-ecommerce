@@ -4,21 +4,20 @@ import { getProduct } from "../../services/get-products";
 import { useQuery } from "@tanstack/react-query";
 import { Container } from "../../components/templates/Container";
 import { useAddToBasket } from "../../services/basket";
+import { Alerts } from "../../components/templates/Alert/alert";
+import { handleAdd } from "../../functions/add-basket-functions/add-basket";
 
 
 
 const Detail = () => {
   const { id } = useParams();
-  const { mutate, isPending } = useAddToBasket();
-  const handleAdd = (product_id: number) => {
-    mutate({ userId: 1, productId: product_id, quantity: 1 }); // user_id-ni login olanda backend-dən alarsan
-  }
   const { data, isLoading } = useQuery({
     queryKey: ["product"],
     queryFn: () => getProduct(id),
   });
+  const { mutate } = useAddToBasket();
   if (isLoading) return <Spin />;
-  // if (error instanceof Error) return <p>Error: {error.message}</p>;
+  // if (error instanceof Error) return <p>   </p>;
 
   return (
     <div>
@@ -39,15 +38,13 @@ const Detail = () => {
             <div style={{ fontWeight: 'bold' }}>Price: <span style={{ color: 'green' }}>{data?.price}$</span></div>
             <div style={{ color: data?.stock !== 0 ? 'green' : 'red', fontWeight: 'bold' }}>{data?.stock !== 0 ? 'In Stock' : 'No Stock'}</div>
             {
-              data?.stock !== 0 && <Button type="primary" ghost style={{ width: '30%' }} onClick={() => handleAdd(data!.id)} disabled={isPending}>
-                {isPending ? "Adding..." : "Add"}
+              data?.stock !== 0 && <Button type="primary" ghost style={{ width: '30%' }} onClick={() => handleAdd(mutate,data!.id)} disabled={false}>
+                Add
               </Button>
             }
           </div>
         </div>
-
       </Container>
-
 
     </div>
   )
